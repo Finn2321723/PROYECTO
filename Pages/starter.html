@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starter - Juego en C++</title>
+    <link rel="stylesheet" href="../Styles/styles.css">
+    <script src="../Codes/script.js" defer></script>
+    <script src="../Program/game.js" defer></script>
+    <script src="../Program/game_runner.js" defer></script>
+</head>
+
+<body>
+    <main class="contenedor-central">
+        <section class="tarjeta-juego" aria-label="Área del juego">
+            
+            <div id="area-delimitada-juego" class="area-juego" tabindex="0" aria-label="Área delimitada del juego">
+                <canvas id="juego-canvas" class="lienzo-juego" width="320" height="240"></canvas>
+            </div>
+
+            <div class="controles-juego" aria-label="Controles del juego">
+                <button type="button" class="tecla-badge" data-key="KeyW">W</button>
+                <button type="button" class="tecla-badge" data-key="KeyA">A</button>
+                <button type="button" class="tecla-badge" data-key="KeyS">S</button>
+                <button type="button" class="tecla-badge" data-key="KeyD">D</button>
+                <button type="button" class="tecla-badge" data-key="KeyE">E (ACTUAR)</button>
+            </div>
+
+            <button id="btn-volver-inicio" class="btn-principal" type="button" data-target="../index.html">REINICIAR</button>
+        </section>
+    </main>
+</body>
+
+</html>

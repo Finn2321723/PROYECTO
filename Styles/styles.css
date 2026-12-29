@@ -1,0 +1,417 @@
+/* Reinicio básico y configuración global */
+*,
+*::before,
+*::after {
+    font-family: 'DeterminationMonoWeb', monospace;
+    font-size: 16px;
+    color: var(--color-texto);
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+@font-face {
+    font-family: 'DeterminationMonoWeb';
+    src: url('../Fonts/determinationmonoweb-webfont.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+:root {
+    --color-fondo: #000000;
+    --color-superficie: #01010b;
+    --color-texto: #ffffff;
+    --color-texto-suave: #e1e1e1;
+    --color-primario: #151c2b;
+    --color-primario-hover: #141c30;
+    --color-secundario: #4b5563;
+    --color-secundario-hover: #374151;
+    --color-amarillo-undertale: #ecd469;
+    --sombra: 0 10px 25px rgba(0, 0, 0, 0.08);
+    --radio: 12px;
+}
+
+body,
+button {
+    background-color: var(--color-fondo);
+    display: flex;
+    flex-direction: column;
+}
+
+.site-header,
+.site-footer {
+    padding: 1rem 2rem;
+    text-align: center;
+    background-color: var(--color-superficie);
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.site-footer {
+    border-bottom: none;
+    border-top: 1px solid #e5e7eb;
+    color: var(--color-texto-suave);
+    font-size: 0.9rem;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+}
+
+/* Centra el contenido y el botón en medio de la pantalla */
+.contenedor-central {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+.tarjeta {
+    background-color: var(--color-superficie);
+    padding: 2.5rem 2rem;
+    box-shadow: var(--sombra);
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.tarjeta.mensaje {
+    max-width: fit-content;
+    margin: 25px;
+}
+
+.tarjeta h1 {
+    font-size: 1.75rem;
+    line-height: 1.25;
+}
+
+.tarjeta p {
+    color: var(--color-texto-suave);
+    line-height: 1.6;
+}
+
+.tarjeta code {
+    background-color: #eef2ff;
+    color: #0a1128;
+    padding: 0.15rem 0.4rem;
+    font-size: 0.9em;
+}
+
+/* Botón central */
+.btn-principal {
+    background-color: var(--color-fondo);
+    color: var(--color-texto-suave);
+    border: 2.5px solid var(--color-texto-suave);
+    padding: 5px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 12px rgba(11, 29, 68, 0.25);
+}
+
+.btn-principal:hover {
+    background-color: var(--color-fondo);
+    border-color: var(--color-amarillo-undertale);
+    color: var(--color-amarillo-undertale);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(26, 40, 71, 0.25);
+}
+
+.btn-principal:active {
+    transform: translateY(0);
+}
+
+.btn-principal:focus-visible {
+    outline: 1px solid #f98d10;
+    outline-offset: 2px;
+    background-color: var(--color-fondo);
+    border-color: var(--color-amarillo-undertale);
+    color: var(--color-amarillo-undertale);
+}
+
+.btn-secundario {
+    background-color: var(--color-secundario);
+    box-shadow: 0 4px 12px rgba(75, 85, 99, 0.2);
+    padding: 15px;
+    margin: 20px;
+    max-width: 100vh;
+    width: max-content;
+    display: flex;
+}
+
+.btn-secundario:hover {
+    background-color: var(--color-secundario-hover);
+    box-shadow: 0 6px 16px rgba(75, 85, 99, 0.28);
+}
+
+.maquina-escribir {
+    visibility: hidden;
+    /* Evita que el texto parpadee antes de empezar */
+    min-height: 1.2em;
+    /* Evita saltos bruscos de altura en la página */
+}
+
+/* Cursor parpadeante mientras escribe */
+.escribiendo {
+    visibility: visible;
+    border-right: 3px solid #333;
+    animation: parpadeo 0.7s infinite;
+}
+
+/* Mantiene el texto visible al terminar sin el cursor */
+.terminado {
+    visibility: visible;
+    border-right: none;
+}
+
+@keyframes parpadeo {
+
+    0%,
+    100% {
+        border-color: transparent;
+    }
+
+    50% {
+        border-color: #333;
+    }
+}
+
+.aparecer-cola {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    max-width: 100%;
+    display: block;
+    margin: 20px 0;
+}
+
+.aparecer-cola.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Área delimitada del juego C++ WebAssembly */
+.tarjeta-juego {
+    background-color: var(--color-fondo);
+    border: 3px solid var(--color-texto);
+    padding: 1.25rem 1.5rem;
+    max-width: 980px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.tarjeta-juego h1 {
+    font-size: 1.5rem;
+    color: var(--color-amarillo-undertale);
+    text-align: center;
+}
+
+.area-juego {
+    width: min(100%, calc(66vh * 4 / 3));
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: var(--color-fondo);
+    border: 3px solid var(--color-texto);
+    padding: 0.4rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.area-juego:focus,
+.area-juego:hover {
+    border-color: var(--color-amarillo-undertale);
+}
+
+.lienzo-juego {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    background-color: var(--color-fondo);
+    background-image: url("../Program/Sprites/background.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.hud-juego {
+    width: min(100%, calc(66vh * 4 / 3));
+    max-width: 900px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    border: 2px solid var(--color-texto-suave);
+    background-color: var(--color-superficie);
+}
+
+.hud-dato {
+    color: var(--color-texto-suave);
+    font-size: 0.95rem;
+}
+
+.hud-dato span {
+    color: var(--color-amarillo-undertale);
+}
+
+.controles-juego {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.tecla-badge {
+    min-width: 2.4rem;
+    padding: 0.35rem 0.65rem;
+    border: 2px solid var(--color-texto-suave);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.1s ease, color 0.1s ease, transform 0.1s ease;
+}
+
+.tecla-badge.activa,
+.tecla-badge:hover {
+    border-color: var(--color-amarillo-undertale);
+    color: var(--color-amarillo-undertale);
+    transform: translateY(-1px);
+}
+
+.estado-juego {
+    color: var(--color-texto-suave);
+    text-align: center;
+    min-height: 1.4em;
+}
+
+.tarjeta-foto-collage {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    object-fit: cover;
+    width: 100%;
+    height: auto;
+    margin: 7.5px 0;
+}
+
+.foto-collage {
+    width: 25%;
+    height: auto;
+    object-fit: scale-down;
+    margin: 7.5px;
+}
+
+.terminal {
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+#screen {
+  white-space: pre;
+  font-family: inherit;
+  margin: 0;
+}
+
+#input-area {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+}
+
+#user-input {
+  background: transparent;
+  border: none;
+  color: #f0f0f0;
+  font-family: inherit;
+  font-size: inherit;
+  outline: none;
+  flex: 1;
+}
+
+.amarillo {
+  color: #f5d742;
+}
+
+.verde {
+  color: #4cd964;
+}
+
+.regalos {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    max-width: 100%;
+    flex-wrap: wrap;
+    background-color: var(--color-superficie);
+}
+
+.btn-regalo {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    flex-shrink: 0;
+}
+
+.aniversario {
+    align-self: center;
+}
+
+.btn-regalo.aniversario img {
+    width: 650px;
+    align-self: center;
+    padding: 10px;
+}
+
+.btn-regalo img,
+.extras-regalo img {
+  width: 225px;
+  height: auto;
+  object-fit: scale-down;
+  border-radius: 8px;
+  display: block;
+}
+
+.extras-regalo {
+    display: none;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.extras-regalo.activo {
+    display: flex;
+    animation: aparecer 0.5s ease;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.img-toggle {
+    cursor: pointer;
+    width: 25%;
+    height: auto;
+    object-fit: scale-down;
+}
