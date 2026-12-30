@@ -7,14 +7,66 @@
     <title>Regalo de 2do Aniversario</title>
     <link rel="stylesheet" href="Styles/styles.css">
     <script src="Codes/script.js" defer></script>
+    <style>
+        iframe {
+            width: 100%;
+            height: 100vh;
+            border: none;
+            display: block;
+        }
+    </style>
+
 </head>
 
 <body>
-    <main class="contenedor-central">
-        <button id="btn-abrir-pagina" class="btn-principal" type="button" data-target="Pages/inicio.html">
-            INICIAR
-        </button>
-    </main>
+    <!-- 1. La música vive aquí y nunca se reinicia al cambiar el iframe -->
+    <audio id="musica-fondo" loop>
+        <source src="Music/DELTARUNE.MP3" type="audio/mp3">
+    </audio>
+
+    <!-- 2. Aquí carga tu primera página por defecto -->
+    <iframe id="visor" src="Pages/start.html"></iframe>
+
+    <script>
+        const visor = document.getElementById('visor');
+
+        // Función para detener la música de fondo
+        window.detenerMusica = function () {
+            const audio = document.getElementById('musica-fondo');
+            if (audio) {
+                audio.pause();
+                audio.currentTime = 0;
+            }
+        };
+
+        // Función para el botón de la Página 1 (inicia música y avanza)
+        window.empezarYCambiar = function (siguientePagina) {
+            const audio = document.getElementById('musica-fondo');
+            audio.play();
+            const ruta = siguientePagina.startsWith('Pages/') ? siguientePagina : 'Pages/' + siguientePagina;
+            visor.src = ruta;
+        };
+
+        // Función para los botones de las Páginas 2, 3, 4 y 5 (solo avanza)
+        window.cambiarPagina = function (siguientePagina) {
+            const ruta = siguientePagina.startsWith('Pages/') ? siguientePagina : 'Pages/' + siguientePagina;
+            if (ruta.endsWith('365_dias_mas_juntos.html')) {
+                window.detenerMusica();
+            }
+            visor.src = ruta;
+        };
+
+        // Detiene la música si el iframe navega a 365_dias_mas_juntos.html por cualquier vía
+        visor.addEventListener('load', () => {
+            try {
+                if (visor.contentWindow.location.pathname.endsWith('/365_dias_mas_juntos.html')) {
+                    window.detenerMusica();
+                }
+            } catch (e) {
+                // Ignorar si el navegador restringe acceso al iframe por origen
+            }
+        });
+    </script>
 </body>
 
 </html>

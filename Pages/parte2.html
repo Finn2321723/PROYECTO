@@ -13,10 +13,12 @@
     <main class="contenedor-central">
         <section class="tarjeta mensaje">
             <p class="maquina-escribir" data-velocidad="35">"Me gustas"</p>
-            <p class="maquina-escribir" data-velocidad="35"><img src="../Images/2024-12-02_05.jpg" alt="Foto de nosotros saliendo del colegio, aquel dia que te dije mis verdaderos sentimientos" class="aparecer-cola"></p>
+            <p data-velocidad="35" style="justify-items: center;">
+                <img src="../Images/2024-12-02_05.jpg" alt="Foto de nosotros saliendo del colegio, aquel dia que te dije mis verdaderos sentimientos" class="aparecer-cola foto-collage">
+            </p>
         </section>
 
-        <button id="btn-volver-inicio" class="btn-principal" type="button" data-target="parte3.html">ACT</button>
+        <button onclick="window.parent.cambiarPagina('parte3.html')" class="btn-principal">ACT</button>
     </main>
 
 </body>

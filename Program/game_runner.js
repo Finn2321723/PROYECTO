@@ -39,6 +39,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (enlaceIdx >= 0) {
             const nombre = Module.UTF8ToString(Module._game_get_enlace_name(enlaceIdx));
             const url = Module.UTF8ToString(Module._game_get_enlace_url(enlaceIdx));
+            if (url === "365_dias_mas_juntos.html" || nombre === "Determinacion") {
+                if (window.parent && typeof window.parent.detenerMusica === "function") {
+                    window.parent.detenerMusica();
+                }
+            }
             if (url) {
                 window.open(url, "_blank", "noopener,noreferrer");
             }

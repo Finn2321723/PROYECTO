@@ -41,7 +41,7 @@ Game::Game(int width, int height)
     enlaces_.push_back(std::make_unique<Enlace>(
         Vector2(162.0f, 210.0f),
         "Determinacion",
-        "un_año_mas_juntos.html",
+        "365_dias_mas_juntos.html",
         kDeterminacionSprite.data(),
         kEnlaceSpriteWidth,
         kEnlaceSpriteHeight

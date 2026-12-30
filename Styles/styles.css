@@ -415,3 +415,11 @@ button {
     height: auto;
     object-fit: scale-down;
 }
+
+.video-responsivo {
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    display: block;
+    margin: 20px 0;
+}
