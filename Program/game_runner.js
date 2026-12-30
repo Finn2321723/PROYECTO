@@ -86,9 +86,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         actualizarTecla(event.code, false);
     });
 
-    window.addEventListener("blur", () => {
+    const soltarTodasLasTeclas = () => {
         Object.keys(KEY_MAP).forEach((code) => actualizarTecla(code, false));
-    });
+    };
+
+    window.addEventListener("blur", soltarTodasLasTeclas);
 
     if (areaJuego) {
         areaJuego.addEventListener("click", () => areaJuego.focus());
@@ -113,7 +115,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     let lastTime = performance.now();
+    let rafId = null;
+
     const frameLoop = (now) => {
+        if (document.hidden) {
+            rafId = null;
+            return;
+        }
+
         const dt = Math.min((now - lastTime) / 1000, 0.05);
         lastTime = now;
 
@@ -136,8 +145,31 @@ document.addEventListener("DOMContentLoaded", async () => {
             posicionEl.textContent = `${Module._game_get_player_x()}, ${Module._game_get_player_y()}`;
         }
 
-        requestAnimationFrame(frameLoop);
+        rafId = requestAnimationFrame(frameLoop);
     };
 
-    requestAnimationFrame(frameLoop);
+    const pausarJuego = () => {
+        if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+        }
+        soltarTodasLasTeclas();
+    };
+
+    const reanudarJuego = () => {
+        if (!document.hidden && rafId === null) {
+            lastTime = performance.now();
+            rafId = requestAnimationFrame(frameLoop);
+        }
+    };
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            pausarJuego();
+        } else {
+            reanudarJuego();
+        }
+    });
+
+    reanudarJuego();
 });
